@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Nouveau RDV</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>Nouveau rendez-vous</h1><nav><a href="{{ url_for('index') }}">Accueil</a> | <a href="{{ url_for('patients') }}">Patients</a></nav></header>
+<main>
+<form method="post">
+  <label>Patient:<br>
+    <select name="patient_id" required>
+      <option value="">-- choisir --</option>
+      {% for p in patients %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+    </select>
+  </label><br>
+  <label>Date:<br><input type="date" name="date" required></label><br>
+  <label>Heure:<br><input type="time" name="time" required></label><br>
+  <label>Durée (min):<br><input type="number" name="duration" value="30"></label><br>
+  <label>Raison:<br><input name="reason"></label><br>
+  <button type="submit">Créer RDV</button>
+</form>
+</main>
+<footer><a href="{{ url_for('index') }}">Retour</a></footer>
+</body></html>

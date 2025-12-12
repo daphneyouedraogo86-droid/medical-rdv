@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>RDV Santé - Accueil</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header><h1>RDV Santé</h1>
+    <nav><a href="{{ url_for('index') }}">Accueil</a> | <a href="{{ url_for('patients') }}">Patients</a> | <a href="{{ url_for('new_appointment') }}">Nouveau RDV</a></nav>
+    </header>
+    <main>
+        <h2>Rendez-vous à venir</h2>
+        {% if appointments %}
+        <table>
+            <tr><th>Date & Heure</th><th>Patient</th><th>Durée</th><th>Raison</th><th>Action</th></tr>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ a.patient.name }}</td>
+                <td>{{ a.duration_minutes }} min</td>
+                <td>{{ a.reason }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('delete_appointment', id=a.id) }}" onsubmit="return confirm('Supprimer ?');">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Aucun rendez-vous.</p>
+        {% endif %}
+    </main>
+    <footer>Maintenant: {{ now.strftime('%Y-%m-%d %H:%M') }}</footer>
+</body>
+</html>

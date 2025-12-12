@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Patients</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>Patients</h1><nav><a href="{{ url_for('index') }}">Accueil</a> | <a href="{{ url_for('new_patient') }}">Nouveau patient</a></nav></header>
+<main>
+{% if patients %}
+<ul>
+{% for p in patients %}
+  <li><strong>{{ p.name }}</strong> — {{ p.phone or '—' }}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Aucun patient.</p>
+{% endif %}
+</main>
+<footer><a href="{{ url_for('index') }}">Retour</a></footer>
+</body></html>
